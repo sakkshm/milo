@@ -30,7 +30,7 @@ cd web && npx playwright test
 
 ## Data
 
-Startup and job data comes from official public ATS endpoints: Greenhouse, Lever, Ashby, Workable, and SmartRecruiters. Founder facts are curated from public company pages and Wikipedia. No scraping of LinkedIn or Wellfound. No fake rows. The data page shows the real sync status.
+Startup and job data comes from official public ATS endpoints: Greenhouse, Lever, Ashby, SmartRecruiters, and Workable. The current seed uses four of them. Founder facts are curated from public company pages and Wikipedia. No scraping of LinkedIn or Wellfound. No fake rows. The data page shows the real sync status.
 
 ## Email safety
 

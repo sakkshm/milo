@@ -98,7 +98,7 @@ Seed row shape:
 
 Seed rules:
 
-- 24 rows, one per verified board. Porter and Mindtickle get one row each and two boards, so the fetcher list holds both provider and slug.
+- 24 rows, one per verified board. Mindtickle gets one row and two boards, so the fetcher list holds both provider and slug.
 - Empty string when a fact is not sourced.
 - Store a `source_url` for founder facts in the seed file. It is not exposed in the UI, but it keeps curation honest.
 - No invented founder bios.

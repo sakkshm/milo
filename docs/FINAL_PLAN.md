@@ -52,14 +52,14 @@ Success means a reviewer can run `docker compose up` and complete that flow on r
 
 ### 4.1 Live boards already verified
 
-Checked on 6 December 2026 with direct requests to the public endpoints. 24 Indian startups, 26 boards because Porter and Mindtickle appear on two providers, about 740 raw postings.
+Checked on 6 December 2026 with direct requests to the public endpoints. 24 Indian startups, 25 boards because Mindtickle appears on two providers, about 800 raw postings. After the India/remote and test-posting filters, ingest kept 640 active jobs.
 
-| Provider | Startups | Raw postings |
-| --- | --- | --- |
-| Greenhouse | Druva, Glance, Groww, HighRadius, Observe.AI, Porter, Slice | 139 |
-| Lever | CRED, Meesho, Mindtickle, Paytm, Porter | 274 |
-| Ashby | Atlan, Navi, Sarvam AI, Scaler | 62 |
-| SmartRecruiters | Freecharge, Freshworks, InterviewBit, Mindtickle, Newton School, NoBroker, Refyne, Swiggy, Unacademy, Whatfix | 279 |
+| Provider | Startups | Raw postings | Kept |
+| --- | --- | --- | --- |
+| Greenhouse | CloudSEK, Druva, Glance, Groww, HighRadius, Observe.AI, Slice | 152 | 92 |
+| Lever | CRED, Meesho, Mindtickle, Paytm, Zeta | 309 | 280 |
+| Ashby | Atlan, Sarvam AI | 56 | 52 |
+| SmartRecruiters | Cars24, Freshworks, InterviewBit, Mindtickle, Newton School, NoBroker, Refyne, Swiggy, Unacademy, Upstox, ixigo | 287 | 216 |
 
 The product will not hardcode these counts. The ingest run writes the real numbers, and `/data` reads them from Postgres.
 
