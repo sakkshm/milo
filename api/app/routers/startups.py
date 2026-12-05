@@ -50,7 +50,7 @@ def dossier(startup_id: str, user_id: str, db: Session = Depends(get_db)):
         "open_roles": scored["open_roles"],
         "stack_matches": stack_matches(profile, startup_view, job_views),
         "top_roles": [job_dict(j) for j in ranked[:5]],
-        "jobs": [job_dict(j) for j in ranked[:20]],
+        "jobs": [job_dict(j) for j in ranked],
         "email": {
             "pattern_guess": f"first@{startup.domain}",
             "mx_ok": startup.mx_ok,

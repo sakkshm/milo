@@ -31,7 +31,7 @@ def experience_levels(experience: str | None) -> set[str]:
 def _contains(term: str, text: str) -> bool:
     if not term:
         return False
-    pattern = r"(?<![a-z0-9+#.])" + re.escape(term.lower()) + r"(?![a-z0-9+#.])"
+    pattern = r"(?<![a-z0-9+#.])" + re.escape(term.lower()) + r"(?![a-z0-9+#])"
     return re.search(pattern, text.lower()) is not None
 
 
