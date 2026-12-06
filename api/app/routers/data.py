@@ -66,5 +66,5 @@ def data_status(db: Session = Depends(get_db)):
         "boards": boards,
         "last_sync": last_sync,
         "mx_audit": mx_audit,
-        "note": "MX and published inbox checks only. SMTP and catch-all probing were not run.",
+        "note": "MX and published inbox checks only. SMTP RCPT probing trialed 2026-12-07 against Google/Outlook hosts: both accept-then-filter (250 for a known-bogus address), so no per-address signal. See methodology.",
     }

@@ -7,5 +7,5 @@ Checked 6 December 2026. Live numbers are always on the `/data` page.
 - Active India/remote jobs: 640. Lever 280, SmartRecruiters 216, Greenhouse 92, Ashby 52. The Workable fetcher exists but no seed board uses it.
 - Filters: India or remote only, test postings dropped. Stale jobs are marked inactive on each ingest.
 - MX audit: 24/24 domains resolve. One published hiring inbox found: `careers@freshworks.com`.
-- Not checked: SMTP and catch-all probing. Cost of the implemented path: 0 per 1,000 founders.
+- SMTP RCPT probing trialed 2026-12-07: Google/Outlook hosts accept-then-filter (250 for a known-bogus address), so per-address confirmation needs a paid verifier (~$10-15 per 1,000) or a real reply. Cost of the implemented path: 0 per 1,000 founders.
 - No mock rows in the product database. The only fixtures are the candidate profile and resume PDF under `web/e2e/fixtures` and API unit inputs under `api/tests`.

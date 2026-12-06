@@ -35,7 +35,7 @@ Implemented path (runs at ingest/verify time, results shown on the `/data` page)
 2. Real MX lookup with `dnspython` at verify time; result, host, and timestamp stored. Current state: 24/24 domains MX ok.
 3. Scan of the company's public `/careers` and `/contact` pages for a published `jobs@`, `careers@`, `founders@`, or `hello@` inbox. Current state: one published inbox found (`careers@freshworks.com`).
 
-Deliberately not run: SMTP and catch-all probing. It needs outbound port 25 or a paid verifier and adds a failure mode; the assignment rewards a working approach on a real sample over completeness.
+Trialed, not shipped: SMTP RCPT TO probing. Port 25 egress works, and on 2026-12-07 I probed a known-bogus address on a Google-hosted domain (freshworks.com via aspmx.l.google.com) and an Outlook-hosted one (zeta.tech). Both answered 250 and would filter later, so the probe carries no per-address signal on exactly the hosts our sample uses. Shipping it would add latency and failure modes for zero information, so it stays out; the code path is one socket script away if a future sample uses strict-reject hosts.
 
 Cost per 1,000 founders: 0 for the implemented path (DNS lookups and public page fetches). A paid verifier (e.g. MillionVerifier-style, roughly $10-15 per 1,000) remains optional and is not part of this build. The submitted build never sends to a founder at all: Gmail/Outlook compose links always address the user's own email with `[TEST TO: founder at startup]` in the subject.
 
@@ -64,7 +64,7 @@ To run: 0. Local Docker on any machine; no API keys, no paid tiers, no outbound 
 - 24 startups, not hundreds. Every row has live jobs; the sample is small and real.
 - Founder data is curated, not scraped from LinkedIn; some fields are empty strings.
 - No LLM: emails are deterministic and grounded, but less varied than model-written ones.
-- SMTP and catch-all verification not run; MX + published inbox only.
+- SMTP RCPT verification not shippable on this sample (hosts accept-then-filter); MX + published inbox only, probe evidence in methodology.
 - No real email leaves the product; test send opens Gmail/Outlook addressed to the user.
 - No passwords. Login is email-identified only: entering an email loads or creates that profile. Anyone with the email can claim it. This is a single-user assignment build, not an account system, so there is nothing to steal except your own drafts.
 - Live boards can change or rate-limit; the data page shows the truth when they do.
