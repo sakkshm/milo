@@ -23,6 +23,7 @@ export const SKILLS = [
   "TypeScript",
   "Java",
   "Go",
+  "C++",
   "SQL",
   "React",
   "Next.js",

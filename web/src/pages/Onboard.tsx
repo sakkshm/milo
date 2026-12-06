@@ -26,6 +26,54 @@ import {
   type FormState,
 } from "../lib/validate";
 
+const SECTION_NAMES = [
+  "education",
+  "experience",
+  "projects",
+  "achievements",
+  "technical skills",
+  "skills",
+  "certifications",
+  "summary",
+];
+
+const DATE_RANGE =
+  /(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\s+\d{4}\s*[–—-]\s*(\w[\w ]*\d{4}|present|expected)/i;
+
+function sectionLines(lines: string[], name: string): string[] {
+  const start = lines.findIndex(
+    (line) => line.trim().toLowerCase() === name,
+  );
+  if (start === -1) return [];
+  const out: string[] = [];
+  for (let i = start + 1; i < lines.length; i += 1) {
+    const line = lines[i].trim();
+    if (line && SECTION_NAMES.includes(line.toLowerCase())) break;
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+// Column layouts put the name and city apart: "Acme Labs   Bengaluru, India".
+// Real PDFs often collapse that gap, so also strip a trailing place name.
+const PLACE_TAIL =
+  /\s+(delhi ncr|new delhi|noida|mumbai|pune|chennai|hyderabad|bengaluru|india)$/i;
+
+function headName(line: string): string {
+  let head = line.split(/\s{2,}/)[0].trim();
+  const parts = head.split(",").map((part) => part.trim());
+  while (
+    parts.length > 1 &&
+    /^(india|(new\s+)?delhi(\s+ncr)?|noida|mumbai|pune|chennai|hyderabad|bengaluru)$/i.test(
+      parts[parts.length - 1],
+    )
+  ) {
+    parts.pop();
+  }
+  head = parts.join(", ").replace(PLACE_TAIL, "").trim();
+  return head.replace(/\b(\w+)\s+\1$/i, "$1");
+}
+
 function factsFromText(text: string) {
   const lines = text
     .split(/\r?\n/)
@@ -34,22 +82,50 @@ function factsFromText(text: string) {
   const name = (lines[0] ?? "").replace(/[^A-Za-z .'-]/g, "").trim();
   const email =
     text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0] ?? "";
+  // Resumes often list bare domains (linkedin.com/in/you), so the scheme is optional.
   const github =
-    text.match(/https?:\/\/(?:www\.)?github\.com\/[^\s)>\]]+/i)?.[0] ?? "";
+    text.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[^\s)>\]]+/i)?.[0] ?? "";
   const linkedin =
-    text.match(/https?:\/\/(?:www\.)?linkedin\.com\/[^\s)>\]]+/i)?.[0] ?? "";
-  const urls = text.match(/https?:\/\/[^\s)>\]]+/gi) ?? [];
+    text.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/[^\s)>\]]+/i)?.[0] ??
+    "";
+  const withoutEmail = email ? text.replace(email, " ") : text;
+  const urls = withoutEmail.match(/(?:https?:\/\/)?(?:www\.)?[A-Za-z0-9-]+\.(?:me|dev|io|com|in|co)(?:\/[^\s)>\]]*)?/gi) ?? [];
   const portfolio =
     urls.find(
       (url) =>
-        url !== github && url !== linkedin && !/medium\.com|substack\.com/i.test(url),
+        url !== github &&
+        url !== linkedin &&
+        !/github\.com|linkedin\.com|medium\.com|substack\.com/i.test(url),
     ) ?? "";
   const lowered = text.toLowerCase();
   const skills = SKILLS.filter((skill) => {
     const needle = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(^|[^a-z0-9+#])${needle}(?![a-z0-9+#])`).test(lowered);
   });
-  return { name, email, github, linkedin, portfolio, skills };
+  if (/\bgolang\b/i.test(text) && !skills.includes("Go")) {
+    skills.push("Go");
+  }
+
+  const eduLines = sectionLines(lines, "education").filter(
+    (line) => !/^[–—\-•]/.test(line),
+  );
+  const education = eduLines
+    .slice(0, 2)
+    .map(headName)
+    .filter(Boolean)
+    .join(", ");
+
+  const expLines = sectionLines(lines, "experience");
+  const companies = expLines
+    .filter((line, i) => {
+      const next = expLines[i + 1] ?? "";
+      return DATE_RANGE.test(next) && !/^[–—\-•]/.test(line);
+    })
+    .map(headName)
+    .filter(Boolean)
+    .join(", ");
+
+  return { name, email, github, linkedin, portfolio, skills, education, companies };
 }
 
 function ChipGroup({
@@ -103,6 +179,29 @@ export default function Onboard() {
   const [submitError, setSubmitError] = useState("");
   const [pdfBusy, setPdfBusy] = useState(false);
   const [busy, setBusy] = useState(false);
+  const pasteTimer = useRef<number | null>(null);
+
+  function autofill(text: string) {
+    if (text.trim().length < 20) return;
+    const facts = factsFromText(text);
+    setForm((prev) => ({
+      ...prev,
+      name: prev.name || facts.name,
+      email: prev.email || facts.email,
+      education: prev.education || facts.education,
+      companies: prev.companies || facts.companies,
+      github: prev.github || facts.github,
+      portfolio: prev.portfolio || facts.portfolio,
+      linkedin: prev.linkedin || facts.linkedin,
+      skills: Array.from(new Set([...prev.skills, ...facts.skills])),
+    }));
+  }
+
+  function onResumeText(text: string) {
+    update("resume_text", text);
+    if (pasteTimer.current) window.clearTimeout(pasteTimer.current);
+    pasteTimer.current = window.setTimeout(() => autofill(text), 600);
+  }
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -149,6 +248,8 @@ export default function Onboard() {
         github: prev.github || facts.github,
         portfolio: prev.portfolio || facts.portfolio,
         linkedin: prev.linkedin || facts.linkedin,
+        education: prev.education || facts.education,
+        companies: prev.companies || facts.companies,
         skills: Array.from(new Set([...prev.skills, ...facts.skills])),
       }));
       setErrors((prev) => ({
@@ -241,7 +342,7 @@ export default function Onboard() {
               data-testid="resume-text"
               rows={9}
               value={form.resume_text}
-              onChange={(event) => update("resume_text", event.target.value)}
+              onChange={(event) => onResumeText(event.target.value)}
               placeholder="Paste your resume text here if you do not have a PDF."
             />
           </label>
@@ -285,7 +386,7 @@ export default function Onboard() {
               />
             </label>
             <label className="field">
-              <span className="label">Companies (comma separated)</span>
+              <span className="label">Experience (comma separated)</span>
               <input
                 value={form.companies}
                 onChange={(event) => update("companies", event.target.value)}
@@ -304,6 +405,36 @@ export default function Onboard() {
             onToggle={(value) => toggle("skills", value)}
           />
           {errors.skills && <p className="error">{errors.skills}</p>}
+        </section>
+
+        <section className="form-section">
+          <h2>Links</h2>
+          <div className="grid-3">
+            <label className="field">
+              <span className="label">GitHub</span>
+              <input
+                value={form.github}
+                onChange={(event) => update("github", event.target.value)}
+                placeholder="https://github.com/you"
+              />
+            </label>
+            <label className="field">
+              <span className="label">Portfolio</span>
+              <input
+                value={form.portfolio}
+                onChange={(event) => update("portfolio", event.target.value)}
+                placeholder="https://you.dev"
+              />
+            </label>
+            <label className="field">
+              <span className="label">LinkedIn</span>
+              <input
+                value={form.linkedin}
+                onChange={(event) => update("linkedin", event.target.value)}
+                placeholder="https://linkedin.com/in/you"
+              />
+            </label>
+          </div>
         </section>
 
         <section className="form-section">
@@ -364,36 +495,6 @@ export default function Onboard() {
             selected={form.stages}
             onToggle={(value) => toggle("stages", value)}
           />
-        </section>
-
-        <section className="form-section">
-          <h2>Links</h2>
-          <div className="grid-3">
-            <label className="field">
-              <span className="label">GitHub</span>
-              <input
-                value={form.github}
-                onChange={(event) => update("github", event.target.value)}
-                placeholder="https://github.com/you"
-              />
-            </label>
-            <label className="field">
-              <span className="label">Portfolio</span>
-              <input
-                value={form.portfolio}
-                onChange={(event) => update("portfolio", event.target.value)}
-                placeholder="https://you.dev"
-              />
-            </label>
-            <label className="field">
-              <span className="label">LinkedIn</span>
-              <input
-                value={form.linkedin}
-                onChange={(event) => update("linkedin", event.target.value)}
-                placeholder="https://linkedin.com/in/you"
-              />
-            </label>
-          </div>
         </section>
 
         {submitError && <p className="error">{submitError}</p>}

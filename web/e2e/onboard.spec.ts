@@ -15,9 +15,16 @@ test("onboarding PDF to matches to dossier", async ({ page }) => {
   await expect(page.getByTestId("resume-text")).not.toBeEmpty({ timeout: 15_000 });
   await expect(page.getByTestId("name")).toHaveValue("Asha Rao");
   await expect(page.getByTestId("email")).toHaveValue("asha@example.com");
+  await expect(page.getByPlaceholder("B.Tech Computer Science, VIT")).toHaveValue(
+    "VIT Vellore, B.Tech Computer Science 2022 - 2026",
+  );
+  await expect(page.getByPlaceholder("Acme Labs, Intern")).toHaveValue("Acme Labs");
+  await expect(page.getByPlaceholder("https://linkedin.com/in/you")).toHaveValue(
+    "linkedin.com/in/asha",
+  );
 
-  await page.getByLabel("Target role").selectOption("Backend/Systems");
-  await page.getByLabel("Experience").selectOption("1-3y");
+  await page.getByRole("combobox", { name: "Target role" }).selectOption("Backend/Systems");
+  await page.getByRole("combobox", { name: "Experience" }).selectOption("1-3y");
   await page.getByRole("button", { name: "Bengaluru", exact: true }).click();
   await page.getByRole("button", { name: "Fintech", exact: true }).click();
 
