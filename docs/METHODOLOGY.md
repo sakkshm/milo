@@ -66,7 +66,7 @@ To run: 0. Local Docker on any machine; no API keys, no paid tiers, no outbound 
 - No LLM: emails are deterministic and grounded, but less varied than model-written ones.
 - SMTP and catch-all verification not run; MX + published inbox only.
 - No real email leaves the product; test send opens Gmail/Outlook addressed to the user.
-- No accounts; the profile lives in the browser, so a second device starts over.
+- No passwords. Login is email-identified only: entering an email loads or creates that profile. Anyone with the email can claim it. This is a single-user assignment build, not an account system, so there is nothing to steal except your own drafts.
 - Live boards can change or rate-limit; the data page shows the truth when they do.
 - Cut for time, in order: hosted deploy, data-page charts, tone variants beyond the three phrasings, extra keyboard polish, follow-up 2 automation beyond the tab. Never cut: core flow, grounding, test-only send, real data, Playwright coverage.
 

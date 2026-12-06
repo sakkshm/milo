@@ -47,5 +47,5 @@ The submitted build sends only to your own email. Gmail and Outlook links never 
 - 24 startups, 640 roles. Small and real, not scraped from LinkedIn.
 - No LLM. Emails are deterministic and grounded, less varied than model-written ones.
 - SMTP and catch-all verification not run. MX and published inbox only.
-- No accounts. The profile id lives in the browser.
+- No accounts or passwords. Login is email-identified only. The profile id lives in the browser.
 - No hosted link yet. Local Docker is the guaranteed path.
