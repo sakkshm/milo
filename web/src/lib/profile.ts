@@ -7,7 +7,7 @@ export type ProfileBody = {
   experience: string;
   cities: string[];
   stages: string[];
-  links: { github: string; portfolio: string; writing: string };
+  links: { github: string; portfolio: string; linkedin: string };
 };
 
 export type ProfilePayload = {

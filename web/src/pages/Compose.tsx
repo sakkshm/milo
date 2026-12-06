@@ -60,7 +60,7 @@ export default function Compose() {
 
   useEffect(() => {
     if (!userId || !id) {
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
       return;
     }
     let active = true;

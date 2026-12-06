@@ -6,7 +6,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const resume = path.join(here, "fixtures", "resume.pdf");
 
 test("onboarding PDF to matches to dossier", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/onboard");
   await expect(
     page.getByRole("heading", { name: "Start with your resume." }),
   ).toBeVisible();

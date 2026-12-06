@@ -14,7 +14,7 @@ export type FormState = {
   stages: string[];
   github: string;
   portfolio: string;
-  writing: string;
+  linkedin: string;
 };
 
 export type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -34,7 +34,7 @@ export function emptyForm(): FormState {
     stages: [],
     github: "",
     portfolio: "",
-    writing: "",
+    linkedin: "",
   };
 }
 
@@ -75,7 +75,7 @@ export function toPayload(form: FormState): ProfilePayload {
       links: {
         github: form.github.trim(),
         portfolio: form.portfolio.trim(),
-        writing: form.writing.trim(),
+        linkedin: form.linkedin.trim(),
       },
     },
   };

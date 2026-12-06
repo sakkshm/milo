@@ -2,6 +2,8 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Compose from "./pages/Compose";
 import Data from "./pages/Data";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
 import Matches from "./pages/Matches";
 import Onboard from "./pages/Onboard";
 import Startup from "./pages/Startup";
@@ -23,7 +25,9 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Onboard />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/onboard" element={<Onboard />} />
           <Route path="/matches" element={<Matches />} />
           <Route path="/startup/:id" element={<Startup />} />
           <Route path="/compose/:id" element={<Compose />} />

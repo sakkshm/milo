@@ -42,7 +42,7 @@ TONE_OPENERS = {
 
 
 def _first_link(links: dict) -> str:
-    for key in ("github", "portfolio", "writing"):
+    for key in ("github", "portfolio", "linkedin"):
         value = (links or {}).get(key)
         if value:
             return str(value)

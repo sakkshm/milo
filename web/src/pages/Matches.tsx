@@ -23,7 +23,7 @@ export default function Matches() {
 
   useEffect(() => {
     if (!userId) {
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
       return;
     }
     let active = true;

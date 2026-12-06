@@ -936,3 +936,60 @@ td.cap {
     min-width: 540px;
   }
 }
+
+.landing {
+  max-width: 820px;
+  padding: 64px 0 48px;
+}
+
+.landing h1 {
+  margin: 0 0 18px;
+  font: 700 clamp(38px, 6vw, 68px) / 1.02 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 48px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.step {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 18px;
+}
+
+.step strong {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 16px var(--display);
+}
+
+.step p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.login .form {
+  max-width: 520px;
+}
+
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing {
+    padding: 40px 0 32px;
+  }
+}

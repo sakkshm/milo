@@ -14,6 +14,7 @@ import {
   SKILLS,
   STAGES,
   TARGET_ROLES,
+  getStoredProfile,
   setStoredProfile,
   setUserId,
 } from "../lib/profile";
@@ -35,22 +36,20 @@ function factsFromText(text: string) {
     text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0] ?? "";
   const github =
     text.match(/https?:\/\/(?:www\.)?github\.com\/[^\s)>\]]+/i)?.[0] ?? "";
-  const writing =
-    text.match(
-      /https?:\/\/(?:www\.)?(?:medium\.com|substack\.com)\/[^\s)>\]]+/i,
-    )?.[0] ?? "";
+  const linkedin =
+    text.match(/https?:\/\/(?:www\.)?linkedin\.com\/[^\s)>\]]+/i)?.[0] ?? "";
   const urls = text.match(/https?:\/\/[^\s)>\]]+/gi) ?? [];
   const portfolio =
     urls.find(
       (url) =>
-        url !== github && url !== writing && !/linkedin\.com/i.test(url),
+        url !== github && url !== linkedin && !/medium\.com|substack\.com/i.test(url),
     ) ?? "";
   const lowered = text.toLowerCase();
   const skills = SKILLS.filter((skill) => {
     const needle = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(^|[^a-z0-9+#])${needle}(?![a-z0-9+#])`).test(lowered);
   });
-  return { name, email, github, writing, portfolio, skills };
+  return { name, email, github, linkedin, portfolio, skills };
 }
 
 function ChipGroup({
@@ -90,7 +89,15 @@ function ChipGroup({
 export default function Onboard() {
   const navigate = useNavigate();
   const fileInput = useRef<HTMLInputElement>(null);
-  const [form, setForm] = useState<FormState>(emptyForm);
+  const [form, setForm] = useState<FormState>(() => {
+    const base = emptyForm();
+    const stored = getStoredProfile();
+    if (stored) {
+      base.name = stored.name;
+      base.email = stored.email;
+    }
+    return base;
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [fileError, setFileError] = useState("");
   const [submitError, setSubmitError] = useState("");
@@ -141,7 +148,7 @@ export default function Onboard() {
         email: prev.email || facts.email,
         github: prev.github || facts.github,
         portfolio: prev.portfolio || facts.portfolio,
-        writing: prev.writing || facts.writing,
+        linkedin: prev.linkedin || facts.linkedin,
         skills: Array.from(new Set([...prev.skills, ...facts.skills])),
       }));
       setErrors((prev) => ({
@@ -379,11 +386,11 @@ export default function Onboard() {
               />
             </label>
             <label className="field">
-              <span className="label">Writing</span>
+              <span className="label">LinkedIn</span>
               <input
-                value={form.writing}
-                onChange={(event) => update("writing", event.target.value)}
-                placeholder="https://medium.com/@you"
+                value={form.linkedin}
+                onChange={(event) => update("linkedin", event.target.value)}
+                placeholder="https://linkedin.com/in/you"
               />
             </label>
           </div>

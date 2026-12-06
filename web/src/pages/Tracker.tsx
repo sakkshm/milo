@@ -41,7 +41,7 @@ export default function Tracker() {
 
   useEffect(() => {
     if (!userId) {
-      navigate("/", { replace: true });
+      navigate("/login", { replace: true });
       return;
     }
     void refresh();

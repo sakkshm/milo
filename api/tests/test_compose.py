@@ -11,7 +11,7 @@ PROFILE = {
     "experience": "Fresher 0-1y",
     "cities": ["Bengaluru"],
     "stages": ["Series A"],
-    "links": {"github": "https://github.com/asha", "portfolio": "", "writing": ""},
+    "links": {"github": "https://github.com/asha", "portfolio": "", "linkedin": ""},
 }
 
 STARTUP = {

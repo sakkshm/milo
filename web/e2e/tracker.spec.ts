@@ -17,7 +17,7 @@ const PROFILE = {
     experience: "1-3y",
     cities: ["Bengaluru"],
     stages: [],
-    links: { github: "", portfolio: "", writing: "" },
+    links: { github: "", portfolio: "", linkedin: "" },
   },
 };
 
