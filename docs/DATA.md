@@ -1,0 +1,11 @@
+# Milo - Data note
+
+Checked 6 December 2026. Live numbers are always on the `/data` page.
+
+- Startups: 24, one row each in `api/seed/startups.json`, each with a `source_url` for founder facts.
+- Boards: 25 (Mindtickle is on Lever + SmartRecruiters).
+- Active India/remote jobs: 640. Lever 280, SmartRecruiters 216, Greenhouse 92, Ashby 52. The Workable fetcher exists but no seed board uses it.
+- Filters: India or remote only, test postings dropped. Stale jobs are marked inactive on each ingest.
+- MX audit: 24/24 domains resolve. One published hiring inbox found: `careers@freshworks.com`.
+- Not checked: SMTP and catch-all probing. Cost of the implemented path: 0 per 1,000 founders.
+- No mock rows in the product database. The only fixtures are the candidate profile and resume PDF under `web/e2e/fixtures` and API unit inputs under `api/tests`.

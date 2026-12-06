@@ -35,3 +35,17 @@ Startup and job data comes from official public ATS endpoints: Greenhouse, Lever
 ## Email safety
 
 The submitted build sends only to your own email. Gmail and Outlook links never address a founder.
+
+## Method and data
+
+- Methodology (nine headings): [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
+- Data note: [`docs/DATA.md`](docs/DATA.md)
+- Live provenance in the app: `/data` (counts, board health, MX audit)
+
+## Known limits
+
+- 24 startups, 640 roles. Small and real, not scraped from LinkedIn.
+- No LLM. Emails are deterministic and grounded, less varied than model-written ones.
+- SMTP and catch-all verification not run. MX and published inbox only.
+- No accounts. The profile id lives in the browser.
+- No hosted link yet. Local Docker is the guaranteed path.
