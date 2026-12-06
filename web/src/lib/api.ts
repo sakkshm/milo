@@ -124,3 +124,120 @@ export function getDossier(userId: string, startupId: string): Promise<Dossier> 
     `/api/startups/${startupId}?user_id=${encodeURIComponent(userId)}`,
   );
 }
+
+export type Draft = {
+  subject: string;
+  body: string;
+  connection_line: string;
+  role: string;
+  word_count: number;
+};
+
+export type Validation = {
+  word_count: number;
+  word_status: string;
+  blocked_tokens: string[];
+  spam_hits: string[];
+  ok: boolean;
+};
+
+export type OutreachRow = {
+  id: string;
+  startup_id: string;
+  startup: string;
+  founder: string;
+  role: string;
+  score: number;
+  status: string;
+  tone: string;
+  subject: string | null;
+  body: string | null;
+  first_sent: string | null;
+  followup_due: string | null;
+  followup_count: number;
+  reply_at: string | null;
+  notes: string | null;
+  due_state: string | null;
+};
+
+export type DataStatus = {
+  startups: number;
+  active_jobs: number;
+  per_provider: { provider: string; active: number }[];
+  boards: {
+    startup: string;
+    provider: string;
+    active_roles: number;
+    last_verified: string | null;
+    status: string | null;
+  }[];
+  last_sync: string | null;
+  mx_audit: {
+    domain: string;
+    mx_ok: boolean | null;
+    mx_host: string | null;
+    published: string | null;
+    checked_at: string | null;
+  }[];
+  note: string;
+};
+
+export function getDraft(
+  userId: string,
+  startupId: string,
+  tone: string,
+): Promise<Draft> {
+  return request(
+    `/api/startups/${startupId}/draft?user_id=${encodeURIComponent(userId)}&tone=${encodeURIComponent(tone)}`,
+  );
+}
+
+export function validateDraft(
+  userId: string,
+  startupId: string,
+  body: string,
+): Promise<Validation> {
+  return request("/api/drafts/validate", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ user_id: userId, startup_id: startupId, body }),
+  });
+}
+
+export function saveOutreach(payload: {
+  user_id: string;
+  startup_id: string;
+  subject: string;
+  body: string;
+  tone: string;
+  status: string;
+}): Promise<{ id: string }> {
+  return request("/api/outreach", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function patchOutreach(
+  id: string,
+  payload: { status?: string; notes?: string; followup?: boolean },
+): Promise<{ id: string }> {
+  return request(`/api/outreach/${id}`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function listOutreach(userId: string): Promise<{ rows: OutreachRow[] }> {
+  return request(`/api/users/${userId}/outreach`);
+}
+
+export function outreachCsvUrl(userId: string): string {
+  return `/api/users/${userId}/outreach.csv`;
+}
+
+export function getDataStatus(): Promise<DataStatus> {
+  return request("/api/data/status");
+}
