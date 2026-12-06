@@ -416,5 +416,39 @@
     "founder_bio": "Co-founder of Upstox.",
     "why_picked": "Runs a discount broking platform for Indian markets.",
     "source_url": "https://upstox.com/about/"
+  },
+  {
+    "id": "zenoti",
+    "name": "Zenoti",
+    "domain": "zenoti.com",
+    "city": "Hyderabad",
+    "sector": "SaaS",
+    "stage": "Series B+",
+    "careers_url": "https://www.zenoti.com/company/careers",
+    "board_type": "greenhouse",
+    "board_slug": "zenoti",
+    "founder_name": "Sudheer Koneru",
+    "founder_role": "Co-founder",
+    "founder_linkedin": "",
+    "founder_bio": "Co-founded Zenoti as ManageMySpa in Hyderabad with his brother Dheeraj.",
+    "why_picked": "Cloud platform for salons, spas, and fitness businesses.",
+    "source_url": "https://www.zenoti.com/company"
+  },
+  {
+    "id": "razorpay",
+    "name": "Razorpay",
+    "domain": "razorpay.com",
+    "city": "Bengaluru",
+    "sector": "Fintech",
+    "stage": "Series B+",
+    "careers_url": "https://razorpay.com/jobs/",
+    "board_type": "greenhouse",
+    "board_slug": "razorpaysoftwareprivatelimited",
+    "founder_name": "Harshil Mathur",
+    "founder_role": "Co-founder and CEO",
+    "founder_linkedin": "",
+    "founder_bio": "IIT Roorkee graduate; co-founded Razorpay in 2014 with Shashank Kumar.",
+    "why_picked": "Full-stack payments and banking for Indian businesses.",
+    "source_url": "https://ycombinator.com/companies/razorpay"
   }
 ]
