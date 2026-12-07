@@ -2,7 +2,7 @@
 
 Cold email for Indian startup jobs. Add your resume, get a ranked list of real startups with live open roles and the founder to write to, review a short email grounded in your own work, test-send it to yourself, and track every follow-up.
 
-Built for the Proofr founding-engineer assignment. Brief and source of truth: [`docs/ASSIGNMENT.md`](docs/ASSIGNMENT.md). Methodology (all nine required headings): [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) ([PDF](docs/METHODOLOGY.pdf)).
+Methodology and design notes: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) ([PDF](docs/METHODOLOGY.pdf)). Data note: [`docs/DATA.md`](docs/DATA.md).
 
 ## The flow
 
