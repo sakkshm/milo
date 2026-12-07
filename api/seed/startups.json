@@ -450,5 +450,22 @@
     "founder_bio": "IIT Roorkee graduate; co-founded Razorpay in 2014 with Shashank Kumar.",
     "why_picked": "Full-stack payments and banking for Indian businesses.",
     "source_url": "https://ycombinator.com/companies/razorpay"
+  },
+  {
+    "id": "browserstack",
+    "name": "BrowserStack",
+    "domain": "browserstack.com",
+    "city": "Mumbai",
+    "sector": "SaaS",
+    "stage": "Series B+",
+    "careers_url": "https://www.browserstack.com/careers",
+    "board_type": "workday",
+    "board_slug": "browserstack/wd3/external",
+    "founder_name": "Ritesh Arora",
+    "founder_role": "Co-founder and CEO",
+    "founder_linkedin": "",
+    "founder_bio": "IIT Bombay alumnus; co-founded BrowserStack in Mumbai in 2011 with Nakul Aggarwal.",
+    "why_picked": "Cloud testing platform running millions of tests daily for developers worldwide.",
+    "source_url": "https://en.wikipedia.org/wiki/BrowserStack"
   }
 ]

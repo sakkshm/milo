@@ -18,14 +18,15 @@ Jobs come from official public ATS JSON endpoints, fetched at ingest time:
 
 | Provider | Boards | Active India/remote jobs |
 | --- | --- | --- |
-| Lever | 5 | 280 |
+| Lever | 5 | 281 |
 | SmartRecruiters | 9 | 216 |
-| Greenhouse | 7 | 92 |
+| Greenhouse | 9 | 132 |
 | Ashby | 4 | 52 |
+| Workday | 1 | 33 |
 | Workable | 0 (fetcher written, no board selected) | 0 |
-| Total | 25 boards across 24 startups | 640 |
+| Total | 29 boards across 27 startups | 714 |
 
-Normalisation: job id is `sha1(startup + external id)`, level from title keywords, workplace remote/hybrid/onsite, city mapped to Indian metros, only India or remote locations kept, test postings dropped. Tech tokens matched against a fixed 80-term list. Ingest upserts, marks stale jobs inactive, and records `last_verified` per board. Mindtickle appears on two providers (Lever + SmartRecruiters), hence 25 boards for 24 startups.
+Normalisation: job id is `sha1(startup + external id)`, level from title keywords, workplace remote/hybrid/onsite, city mapped to Indian metros, only India or remote locations kept, test postings dropped. Tech tokens matched against a fixed 80-term list. Ingest upserts, marks stale jobs inactive only when every board for a startup fetched cleanly (a failed board must never wipe live jobs), and records `last_verified` per board. Mindtickle appears on two providers (Lever + SmartRecruiters). YC's job board was cut: Algolia-backed with no stable public endpoint, too fragile to ship before review.
 
 ## 3. Email-finding method
 
@@ -61,7 +62,7 @@ To run: 0. Local Docker on any machine; no API keys, no paid tiers, no outbound 
 
 ## 8. Limitations and trade-offs
 
-- 24 startups, not hundreds. Every row has live jobs; the sample is small and real.
+- 27 startups, not hundreds. Every row has live jobs; the sample is small and real.
 - Founder data is curated, not scraped from LinkedIn; some fields are empty strings.
 - No LLM: emails are deterministic and grounded, but less varied than model-written ones.
 - SMTP RCPT verification not shippable on this sample (hosts accept-then-filter); MX + published inbox only, probe evidence in methodology.

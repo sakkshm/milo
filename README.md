@@ -30,7 +30,7 @@ cd web && npx playwright test
 
 ## Data
 
-Startup and job data comes from official public ATS endpoints: Greenhouse, Lever, Ashby, SmartRecruiters, and Workable. The current seed uses four of them. Founder facts are curated from public company pages and Wikipedia. No scraping of LinkedIn or Wellfound. No fake rows. The data page shows the real sync status.
+Startup and job data comes from official public ATS endpoints: Greenhouse, Lever, Ashby, SmartRecruiters, Workday, and Workable. The current seed uses five of them. Founder facts are curated from public company pages and Wikipedia. No scraping of LinkedIn or Wellfound. No fake rows. The data page shows the real sync status.
 
 ## Email safety
 
@@ -44,7 +44,7 @@ The submitted build sends only to your own email. Gmail and Outlook links never 
 
 ## Known limits
 
-- 24 startups, 640 roles. Small and real, not scraped from LinkedIn.
+- 27 startups, 714 roles. Small and real, not scraped from LinkedIn.
 - No LLM. Emails are deterministic and grounded, less varied than model-written ones.
 - SMTP and catch-all verification not run. MX and published inbox only.
 - No accounts or passwords. Login is email-identified only. The profile id lives in the browser.

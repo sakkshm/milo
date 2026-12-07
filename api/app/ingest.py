@@ -106,10 +106,13 @@ def sync_startup(db, row: dict) -> tuple[int, list[str]]:
             )
         db.commit()
 
-    stale = db.query(Job).filter(Job.startup_id == row["id"])
-    if seen_ids:
-        stale = stale.filter(Job.id.notin_(seen_ids))
-    deactivated = stale.update({Job.is_active: False}, synchronize_session=False)
+    # Only deactivate when every board fetched cleanly. A failed fetch
+    # leaves seen_ids incomplete, and must not wipe live jobs.
+    if not errors:
+        stale = db.query(Job).filter(Job.startup_id == row["id"])
+        if seen_ids:
+            stale = stale.filter(Job.id.notin_(seen_ids))
+        stale.update({Job.is_active: False}, synchronize_session=False)
 
     db.query(Startup).filter(Startup.id == row["id"]).update(
         {

@@ -111,6 +111,7 @@ ATS mappings:
 | Lever | `https://api.lever.co/v0/postings/{slug}?mode=json` | `id`, `text`, `categories.location`, `hostedUrl`, `createdAt`, `descriptionPlain` |
 | Ashby | `https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true` | `id`, `title`, `location`, `applyUrl`, `publishedAt`, `descriptionHtml` |
 | Workable | `https://apply.workable.com/api/v1/widget/accounts/{slug}` | `id`, `title`, `city`, `url`, `published`, `description` |
+| Workday | `https://{tenant}.wd{N}.myworkdayjobs.com/wday/cxs/{tenant}/{board}/jobs` POST `{"limit":20,"offset":N}` | `bulletFields[0]`, `title`, `locationsText`, `externalPath`, `postedOn` |
 | SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100` then `/postings/{id}` for detail | `id`, `name`, `location.city`, `ref`, `releasedDate` |
 
 Normalisation:

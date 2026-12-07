@@ -1,6 +1,7 @@
 import html
 import re
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
@@ -318,6 +319,67 @@ def fetch_workable(client: httpx.Client, slug: str) -> list[dict]:
     return jobs
 
 
+def parse_workday_posted(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    now = datetime.now(timezone.utc)
+    text = value.strip().lower()
+    if text.startswith("posted today"):
+        return now
+    if text.startswith("posted yesterday"):
+        return now - timedelta(days=1)
+    match = re.search(r"posted (\d+)\+? days? ago", text)
+    if match:
+        return now - timedelta(days=int(match.group(1)))
+    return None
+
+
+def fetch_workday(client: httpx.Client, slug: str) -> list[dict]:
+    # slug format: "tenant/wdN/board", e.g. "browserstack/wd3/external".
+    tenant, wdnum, board = slug.split("/")
+    origin = f"https://{tenant}.{wdnum}.myworkdayjobs.com"
+    url = f"{origin}/wday/cxs/{tenant}/{board}/jobs"
+    jobs = []
+    offset = 0
+    while True:
+        data = None
+        for attempt in range(3):
+            res = client.post(
+                url,
+                json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""},
+            )
+            if res.status_code == 200:
+                try:
+                    data = res.json()
+                    break
+                except ValueError:
+                    pass
+            time.sleep(5 * (attempt + 1))
+        if data is None:
+            raise RuntimeError(f"Workday board {slug} unreachable after retries")
+        content = data.get("jobPostings", [])
+        for item in content:
+            bullets = item.get("bulletFields") or []
+            external_id = bullets[0] if bullets else item.get("externalPath", "")
+            location = item.get("locationsText", "") or ""
+            jobs.append(
+                make_job(
+                    "workday",
+                    external_id,
+                    item.get("title", ""),
+                    location,
+                    f"{origin}/en-US/{board}{item.get('externalPath', '')}",
+                    parse_workday_posted(item.get("postedOn")),
+                    item.get("title", ""),
+                    item,
+                )
+            )
+        offset += len(content)
+        if not content or offset >= (data.get("total") or 0):
+            break
+    return jobs
+
+
 def fetch_smartrecruiters(client: httpx.Client, slug: str) -> list[dict]:
     jobs = []
     offset = 0
@@ -362,6 +424,7 @@ FETCHERS = {
     "ashby": fetch_ashby,
     "workable": fetch_workable,
     "smartrecruiters": fetch_smartrecruiters,
+    "workday": fetch_workday,
 }
 
 
