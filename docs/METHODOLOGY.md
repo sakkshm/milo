@@ -6,7 +6,7 @@ Cold-emailing tool for Indian startup jobs. Built for the Proofr founding-engine
 
 The problem as I understood it: a candidate wants to reach founders at startups they would actually want to work at, with a short email that is true. The reference tool (Mapped) does this for investment banking; mine does it for Indian startups, backed by a self-sourced database of companies with live jobs.
 
-What I built: the user adds a resume (PDF parsed in the browser, or pasted text), gets a ranked list of 24 real startups with live open roles and the founder to write to, opens a dossier, reviews a short grounded email, sends it to themselves for testing, and tracks follow-ups. Six routes: `/`, `/matches`, `/startup/:id`, `/compose/:id`, `/tracker`, `/data`.
+What I built: the user adds a resume (PDF parsed in the browser, or pasted text), gets a ranked list of 27 real startups with live open roles and the founder to write to, opens a dossier, reviews a short grounded email, sends it to themselves for testing, and tracks follow-ups. Six routes: `/`, `/matches`, `/startup/:id`, `/compose/:id`, `/tracker`, `/data`.
 
 How I got from the minimal brief to the product: I treated `docs/ASSIGNMENT.md` as the source of truth and built phase by phase (scaffold, real data, API, core UI, compose/tracker/data, tests/docs), each phase ending in an executable check. The two decisions that shaped everything: no LLM API (deterministic scoring and slot-filled email, so every claim in an email is traceable to a verified fact), and no mock data (every startup row has a live ATS board behind it).
 
